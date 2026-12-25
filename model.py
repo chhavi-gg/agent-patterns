@@ -1,9 +1,13 @@
 """One function, ask(prompt), used by every example."""
 import json
 import os
+import sys
 import urllib.request
 
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")  # So emoji also work when you save the output to a file on Windows.
 
 
 def ask_gemini(prompt):
